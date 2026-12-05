@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{{ title }} | Project #37</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+  <link rel="alternate" type="application/rss+xml" title="RSS" href="/feed.xml" />
+</head>
+<body>
+  <main class="shell">
+    <header class="site-head">
+      <div>
+        <p class="eyebrow">Project #37</p>
+        <h1><a href="/">{{ title }}</a></h1>
+      </div>
+      <a class="rss" href="/feed.xml">RSS</a>
+    </header>
+
+    <p class="lead">Building 100 projects in public. Python, Flask, React and Rwanda.</p>
+
+    {% if posts %}
+    <ul class="posts">
+      {% for post in posts %}
+      <li class="post-card">
+        <div class="meta">
+          <time>{{ post.date }}</time>
+          <span>{{ post.reading_minutes }} min read</span>
+        </div>
+        <h2><a href="/post/{{ post.slug }}">{{ post.title }}</a></h2>
+        {% if post.summary %}<p class="summary">{{ post.summary }}</p>{% endif %}
+        <div class="tags">
+          {% for tag in post.tags %}
+          <a class="tag" href="/tag/{{ tag }}">#{{ tag }}</a>
+          {% endfor %}
+        </div>
+      </li>
+      {% endfor %}
+    </ul>
+    {% else %}
+    <p class="empty">No posts yet. Add a Markdown file in <code>posts/</code>.</p>
+    {% endif %}
+
+    <footer class="credit">Manzi's 100 Projects Roadmap</footer>
+  </main>
+</body>
+</html>
