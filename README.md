@@ -80,5 +80,3 @@ The repo ships a `render.yaml` blueprint, a `Procfile`, and a `Dockerfile`, so i
 docker build -t blog-engine .
 docker run -p 8000:8000 -e PORT=8000 blog-engine
 ```
-
-Static hosting: https://manzi-ol.github.io/
